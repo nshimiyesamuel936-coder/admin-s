@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Admin Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>📅 Appointment Requests</h1>
+
+<table border="1">
+
+<thead>
+
+<tr>
+
+<th>Customer name</th>
+
+<th>Salon</th>
+
+<th>Date</th>
+
+
+</tr>
+
+</thead>
+
+<tbody id="list">
+
+</tbody>
+
+</table>
+
+<script>
+
+let bookings =
+
+JSON.parse(
+
+localStorage.getItem(
+
+"bookings"
+
+)
+
+) || [];
+
+let list =
+
+document.getElementById(
+
+"list"
+
+);
+
+bookings.forEach(b => {
+
+list.innerHTML +=
+
+"<tr>" +
+
+"<td>" +
+
+b.customer +
+
+"</td>" +
+
+"<td>" +
+
+b.phone +
+
+"</td>" +
+
+"<td>" +
+
+b.salon +
+
+"</td>" +
+
+"<td>" +
+
+b.date +
+
+"</td>" +
+
+"<td>" +
+
+b.time +
+
+"</td>" +
+
+"</tr>";
+
+});
+
+</script>
+
+</body>
+
+</html>
